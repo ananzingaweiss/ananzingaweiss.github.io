@@ -298,3 +298,122 @@ html, body { overflow-x: clip; }
 .cover:has(img) { aspect-ratio: auto; background: transparent; }
 .cover:has(img) img { position: static; height: auto; object-fit: contain; }
 .cover:has(img) .cover-ph { display: none; }
+
+
+/* =================================================================
+   Design update: Archivo, white, poster-like name (echoes the book cover)
+   ================================================================= */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin-wdth-italic.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Archivo"; font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url("../fonts/archivo-latin-ext-wdth-italic.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+:root {
+  --bg: #ffffff; --surface: #ffffff; --ink: #141114; --ink-2: #3f383d; --muted: #6f666b;
+  --rule: #e2dcdf; --line: #141114; --accent: #7a2852; --accent-soft: #f4e8ee;
+  --band: #3d1429; --band-ink: #f8eff3;
+  --serif: "Archivo", system-ui, sans-serif; --sans: "Archivo", system-ui, sans-serif;
+  --radius: 0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141114; --surface: #141114; --ink: #f1eaee; --ink-2: #c9bec4; --muted: #9a8f95;
+    --rule: #342b30; --line: #9a8f95; --accent: #f0a6c8; --accent-soft: #33202a; --band: #2a1420; --band-ink: #f8eff3; }
+  .portrait .initials { color: #141114 !important; }
+}
+body { font: 400 1.04rem/1.65 var(--sans); }
+h1, h2, .brand, .ptitle, .ctitle, .mini .t, .prose { font-variation-settings: normal; }
+a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; }
+a:hover { color: var(--accent); }
+
+/* Header */
+.site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
+.site-header .wrap { position: relative; }
+.site-header .wrap::after { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0; border-bottom: 3px solid var(--line); }
+.brand { font: 800 1.2rem/1 var(--sans); font-stretch: 75%; font-style: normal; letter-spacing: -.01em; }
+.nav a { font-weight: 500; color: var(--ink-2); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* Labels: condensed bold, sentence case */
+.label { font: 700 1.05rem/1.2 var(--sans); font-stretch: 75%; text-transform: none; letter-spacing: 0; color: var(--accent); }
+
+/* Hero */
+.hero { grid-template-columns: 15rem 1fr; gap: 3.5rem; padding: 4rem 0 3.25rem; margin-bottom: 0; }
+.portrait { width: 15rem; aspect-ratio: 4 / 5; border-radius: 0; box-shadow: none; background: var(--accent); }
+.portrait .initials { font: 800 5.5rem/1 var(--sans); font-stretch: 62%; font-style: normal; color: #fff; letter-spacing: -.02em; }
+.hero h1 { font: 800 clamp(3rem, 7.4vw, 5.6rem)/.9 var(--sans); font-stretch: 68%; letter-spacing: -.02em; margin: .5rem 0 1rem; }
+.hero .role { font-size: 1.08rem; color: var(--ink); }
+.hero .role span { color: var(--muted); }
+.prose, .hero .prose { font: 400 1.14rem/1.65 var(--sans); font-weight: 400; color: var(--ink); max-width: 40rem; }
+.hero .prose { margin-top: 1.6rem; }
+.tags { gap: .3rem 0; margin-top: .3rem; }
+.tags li { background: none; border: 0; border-radius: 0; padding: 0; color: var(--ink-2); font-size: .93rem; font-weight: 500; }
+.tags li:not(:last-child)::after { content: "/"; color: var(--accent); margin: 0 .55rem; font-weight: 400; }
+.links { margin-top: 1.5rem; gap: .35rem 0; }
+.links li:not(:last-child)::after { content: "·"; color: var(--muted); margin: 0 .6rem; }
+.links a { border: 0; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; font-size: .97rem; }
+.links a:hover { color: var(--accent); }
+.ico { display: none; }
+
+/* Book band: dark plum, poster-like title */
+.book-band { margin: 0 calc(50% - 50vw) 3.5rem; padding: 4rem calc(50vw - 50%); }
+.book-band .label { color: #f0a6c8; }
+.book-title { font: 800 clamp(2.2rem, 5vw, 3.4rem)/.95 var(--sans); font-stretch: 68%; letter-spacing: -.01em; }
+.book-sub { font: 400 1.15rem/1.4 var(--sans); font-style: normal; }
+.cover { border-radius: 0; }
+.cover-link:hover { transform: translateY(-3px); }
+.btn, .btn-ghost, .book-band .btn, .book-band .btn-ghost { border-radius: 0; }
+
+/* No cards */
+.cards { gap: 3rem; }
+.card, .contact-grid .card { background: none; border: 0; border-radius: 0; padding: 0; }
+.card h2 { border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin-bottom: 1rem; }
+.card .more { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.card .more::after { content: none; }
+.mini .t { font: 600 1.04rem/1.35 var(--sans); }
+.contact-grid .card { border-top: 1px solid var(--line); padding-top: 1rem; }
+.note-line, .cite { background: none; border: 0; border-left: 3px solid var(--accent); border-radius: 0; padding: .2rem 0 .2rem 1rem; }
+
+/* Inner pages */
+.page-head { border-bottom: 1px solid var(--line); }
+.page-head h1, .book-page h1 { font: 800 clamp(2.4rem, 6vw, 3.8rem)/.95 var(--sans); font-stretch: 68%; letter-spacing: -.01em; }
+.section > .label { font-size: 1rem; }
+.pub .ptitle, .course .ctitle { font: 600 1.06rem/1.4 var(--sans); }
+.pub .year, .entry .date { font-stretch: 85%; }
+.chip { border-radius: 0; }
+.media-photo img { border-radius: 0; }
+
+@media (max-width: 760px) {
+  .site-header .wrap::after { left: 1.25rem; right: 1.25rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.75rem; padding-top: 2.5rem; }
+  .portrait { width: 10rem; }
+  .portrait .initials { font-size: 4rem; }
+}
+
+
+/* ---------- Classic serif for headings and text ---------- */
+@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Libre Caslon Text"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-400-italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Libre Caslon Text"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Libre Caslon Text"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/libre-caslon-text-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+:root { --serif: "Libre Caslon Text", Georgia, serif; }
+.brand { font: italic 400 1.3rem/1 var(--serif); font-stretch: normal; letter-spacing: 0; }
+.hero h1 { font: 400 clamp(2.3rem, 4.8vw, 3.65rem)/1 var(--serif); font-stretch: normal; letter-spacing: -.015em; margin: .45rem 0 1rem; }
+.prose, .hero .prose { font: 400 1.08rem/1.6 var(--serif); }
+.label { font: 700 1rem/1.2 var(--sans); font-stretch: 80%; }
+.book-title { font: 400 clamp(2.1rem, 4.6vw, 3.1rem)/1.02 var(--serif); font-stretch: normal; letter-spacing: -.01em; }
+.book-sub { font: italic 400 1.2rem/1.4 var(--serif); }
+.page-head h1, .book-page h1 { font: 400 clamp(2.3rem, 5vw, 3.3rem)/1.02 var(--serif); font-stretch: normal; letter-spacing: -.01em; }
+.mini .t, .pub .ptitle, .course .ctitle { font: 400 1rem/1.38 var(--serif); }
+.portrait .initials { font: italic 400 5rem/1 var(--serif); font-stretch: normal; }
+@media (max-width: 760px) { .portrait .initials { font-size: 3.8rem; } }
