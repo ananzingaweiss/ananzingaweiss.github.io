@@ -5,7 +5,7 @@
 
 # Your final address. Replace with your domain, e.g. "https://www.ana-weiss.de/"
 # (the build on GitHub also sets it automatically).
-baseURL = "https://www.DOMAIN.de/"
+baseURL = "https://www.ananzinga-weiss.de/"
 locale = "en"
 title = "Dr. Ana-Nzinga Weiß"
 enableRobotsTXT = true
