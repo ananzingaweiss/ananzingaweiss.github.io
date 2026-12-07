@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "pagehead.html" (dict "page" .) }}
+<div class="prose" style="margin-bottom:2rem">{{ .Content }}</div>
+<div class="contact-grid">
+  <div class="card">
+    <p class="label" style="margin-bottom:.8rem">E-Mail</p>
+    <p class="big"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+  </div>
+  <div class="card">
+    <p class="label" style="margin-bottom:.8rem">Office</p>
+    <p>{{ site.Params.office | safeHTML }}</p>
+  </div>
+</div>
+{{ end }}

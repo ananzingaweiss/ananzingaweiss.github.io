@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- with site.Params.book }}
+<section class="book-page">
+  <div class="book-page-cover">{{ partial "book-cover.html" $ }}</div>
+  <div>
+    <p class="label">{{ site.Params.shortName }} · {{ .publisher }} {{ .year }}</p>
+    <h1>{{ .title }}</h1>
+    <p class="book-sub">{{ .subtitle }}</p>
+    <div class="prose">{{ $.Content }}</div>
+    {{ partial "book-actions.html" . }}
+    <dl class="biblio">
+      <dt>Publisher</dt><dd>{{ .publisher }}, Bielefeld</dd>
+      <dt>Series</dt><dd>{{ .series }}</dd>
+      <dt>Published</dt><dd>{{ .date }}</dd>
+      <dt>Pages</dt><dd>{{ .pages }}</dd>
+      <dt>ISBN (print)</dt><dd>{{ .isbn }}</dd>
+      {{ with .isbnPdf }}<dt>ISBN (PDF)</dt><dd>{{ . }}</dd>{{ end }}
+      <dt>Access</dt><dd>{{ .license }}</dd>
+    </dl>
+    <div class="cite">
+      <p class="label">How to cite</p>
+      <p>{{ site.Params.citeName }} ({{ .year }}). <em>{{ .title }}: {{ .subtitle }}</em>. {{ .publisher }}.</p>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{ end }}

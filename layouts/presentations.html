@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- $n := 0 }}{{ range hugo.Data.presentations }}{{ $n = add $n (len .items) }}{{ end }}
+{{ partial "pagehead.html" (dict "page" . "aside" (printf `<span class="count">%d conference contributions</span>` $n | safeHTML)) }}
+{{- range hugo.Data.presentations }}
+<section class="section">
+  <h2 class="label" style="font-size:1rem;letter-spacing:.04em">{{ .year }}</h2>
+  <ol class="pubs talks">
+    {{- range .items }}
+    <li class="pub">
+      <div class="year">{{ replaceRE `^(\w{3})\w*` "$1" .date }}</div>
+      <div>
+        <p class="ptitle">{{ .title }}</p>
+        <div class="authors">{{ .authors | markdownify }}</div>
+        <div class="outlet">{{ .event }} · {{ .place }}</div>
+        <div class="meta">
+          <span class="chip">{{ .type }}</span>
+          {{- with .preprint }}<a class="chip" href="{{ . }}">Preprint ↗</a>{{ end }}
+          {{- with .pdf }}<a class="chip pdf" href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}">PDF ↓</a>{{ end }}
+          {{- with .award }}<span class="chip award">★ {{ . }}</span>{{ end }}
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+<section class="section">
+  <h2 class="label">Invited workshops &amp; roundtables</h2>
+  <ul class="entries">
+    {{- range hugo.Data.invited }}
+    <li class="entry">
+      <div class="date">{{ .date }}</div>
+      <div><div class="title">{{ .title }}</div><div class="detail">{{ .detail }}</div></div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

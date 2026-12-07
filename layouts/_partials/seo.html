@@ -1,0 +1,65 @@
+{{- $title := cond .IsHome (printf "%s – %s, %s" site.Params.name "Communication Researcher" site.Params.affiliation) (printf "%s · %s" .Title site.Params.name) }}
+{{- $desc := .Description | default site.Params.description }}
+{{- $img := "" }}{{ with site.Params.photo }}{{ if not (hasPrefix . "http") }}{{ $img = . | absURL }}{{ else }}{{ $img = . }}{{ end }}{{ end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ site.Params.shortName }}">
+  <meta name="keywords" content="{{ delimit (partial "topics.html" .) ", " }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Params.name }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ cond .IsHome "profile" "website" }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="en_US">
+  {{- with $img }}
+  <meta property="og:image" content="{{ . }}">
+  <meta property="og:image:alt" content="Portrait of {{ site.Params.shortName }}">
+  {{- end }}
+  {{- if .IsHome }}
+  <meta property="profile:first_name" content="{{ site.Params.givenName }}">
+  <meta property="profile:last_name" content="{{ site.Params.familyName }}">
+  {{- end }}
+  <meta name="twitter:card" content="summary">
+  <link rel="alternate" type="text/plain" href="{{ "llms.txt" | absURL }}" title="Profile for AI tools">
+{{- /* ---------- Structured data (schema.org) ---------- */}}
+{{- $alumni := slice }}{{ range site.Params.alumniOf }}{{ $alumni = $alumni | append (dict "@type" "CollegeOrUniversity" "name" .) }}{{ end }}
+{{- $sameAs := slice }}{{ range site.Params.links }}{{ if not (hasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+{{- $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" site.BaseURL)
+  "name" site.Params.shortName
+  "honorificPrefix" "Dr."
+  "givenName" site.Params.givenName
+  "familyName" site.Params.familyName
+  "url" site.BaseURL
+  "email" (printf "mailto:%s" site.Params.email)
+  "jobTitle" site.Params.role
+  "description" site.Params.description
+  "worksFor" (dict "@type" "CollegeOrUniversity" "name" site.Params.orgName "department" (dict "@type" "Organization" "name" "Department of Media and Communication") "url" site.Params.orgUrl)
+  "alumniOf" $alumni
+  "knowsAbout" (partial "topics.html" .)
+  "sameAs" $sameAs
+}}
+{{- with $img }}{{ $person = merge $person (dict "image" .) }}{{ end }}
+{{- $graph := slice $person (dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Params.name "inLanguage" "en" "about" (dict "@id" (printf "%s#person" site.BaseURL))) }}
+{{- if .IsHome }}
+{{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" $title "mainEntity" (dict "@id" (printf "%s#person" site.BaseURL))) }}
+{{- end }}
+{{- with site.Params.book }}{{ if or $.IsHome (eq $.Layout "book") }}
+{{- $b := dict "@type" "Book" "name" (printf "%s: %s" .title .subtitle) "author" (dict "@id" (printf "%s#person" site.BaseURL)) "publisher" (dict "@type" "Organization" "name" .publisher) "datePublished" (string .year) "isbn" .isbn "numberOfPages" .pages "url" .url "isAccessibleForFree" true "inLanguage" "en" }}
+{{- if hasPrefix .cover "http" }}{{ $b = merge $b (dict "image" .cover) }}{{ else if fileExists (printf "static/%s" .cover) }}{{ $b = merge $b (dict "image" (.cover | absURL)) }}{{ end }}
+{{- $graph = $graph | append $b }}
+{{- end }}{{ end }}
+{{- if eq .Layout "publications" }}
+{{- $items := slice }}{{ $pos := 0 }}
+{{- range hugo.Data.publications }}{{ $group := .group }}{{ range .items }}
+{{- $pos = add $pos 1 }}
+{{- $authors := slice }}{{ range split (replace (replace .authors "**" "") ", & " ", ") "., " }}{{ $a := strings.TrimSuffix "." (trim . " ") }}{{ if $a }}{{ $authors = $authors | append (dict "@type" "Person" "name" (printf "%s." $a)) }}{{ end }}{{ end }}
+{{- $art := dict "@type" (cond (eq $group "Dissertation") "Thesis" "ScholarlyArticle") "name" .title "headline" .title "datePublished" (string .year) "author" $authors "isPartOf" (replace (replace .outlet "*" "") "_" "") }}
+{{- with .doi }}{{ $art = merge $art (dict "url" (printf "https://doi.org/%s" .) "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) }}{{ else }}{{ with .preprint }}{{ $art = merge $art (dict "url" .) }}{{ else }}{{ with .url }}{{ $art = merge $art (dict "url" .) }}{{ end }}{{ end }}{{ end }}
+{{- $items = $items | append (dict "@type" "ListItem" "position" $pos "item" $art) }}
+{{- end }}{{ end }}
+{{- $graph = $graph | append (dict "@type" "ItemList" "name" (printf "Publications by %s" site.Params.shortName) "itemListElement" $items) }}
+{{- end }}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

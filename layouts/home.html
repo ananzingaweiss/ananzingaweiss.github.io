@@ -1,0 +1,74 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="portrait">
+    <div class="initials" aria-hidden="true">{{ site.Params.initials }}</div>
+    {{- $photo := site.Params.photo }}
+    {{- $remote := hasPrefix $photo "http" }}
+    {{- if or $remote (and $photo (fileExists (printf "static/%s" $photo))) }}
+    <img src="{{ if $remote }}{{ $photo }}{{ else }}{{ $photo | relURL }}{{ end }}" alt="Portrait of {{ site.Params.shortName }}" width="480" height="600" onerror="this.remove()">
+    {{- end }}
+  </div>
+  <div class="hero-text">
+    <p class="label">{{ site.Params.affiliation }}</p>
+    <h1>{{ site.Params.name }}</h1>
+    <p class="role">{{ site.Params.role }}<br><span>{{ site.Params.affiliationLong }}</span></p>
+    <div class="prose">{{ .Content }}</div>
+    <ul class="tags">{{ range site.Params.interests }}<li>{{ . }}</li>{{ end }}</ul>
+    <ul class="links">
+      {{- range site.Params.links }}
+      <li><a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me noopener"{{ end }}>{{ partial "icon.html" .icon }}{{ .label }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- with site.Params.book }}
+<section class="book-band">
+  <div class="book-feature">
+    <a href="{{ (site.GetPage "/book").RelPermalink }}" class="cover-link">{{ partial "book-cover.html" $ }}</a>
+    <div>
+      <p class="label">New book · {{ .date }}</p>
+      <h2 class="book-title"><a href="{{ (site.GetPage "/book").RelPermalink }}">{{ .title }}</a></h2>
+      <p class="book-sub">{{ .subtitle }}</p>
+      <p class="book-teaser">{{ .teaser }}</p>
+      <p class="book-meta">{{ .publisher }} · {{ .pages }} pages · <span class="chip oa">{{ .license }}</span></p>
+      {{ partial "book-actions.html" . }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="cards">
+  <div class="card">
+    <h2 class="label">Recent publications</h2>
+    <ul class="mini">
+      {{- $all := slice }}
+      {{- range hugo.Data.publications }}{{ if ne .group "Monograph" }}{{ $all = $all | append .items }}{{ end }}{{ end }}
+      {{- range first 3 $all }}
+      {{- $link := "" }}{{ with .doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
+      {{- if and (not $link) .url }}{{ $link = .url }}{{ end }}
+      {{- if and (not $link) .preprint }}{{ $link = .preprint }}{{ end }}
+      <li>
+        <div class="t">{{ with $link }}<a href="{{ . }}" style="color:inherit;text-decoration:none">{{ end }}{{ .title }}{{ with $link }}</a>{{ end }}</div>
+        <div class="m">{{ .authors | markdownify }} ({{ .year }}) · {{ .outlet | markdownify }}</div>
+      </li>
+      {{- end }}
+    </ul>
+    <a class="more" href="{{ (site.GetPage "/publications").RelPermalink }}">All publications</a>
+  </div>
+  <div class="card">
+    <h2 class="label">Recent talks</h2>
+    <ul class="mini">
+      {{- $talks := slice }}
+      {{- range hugo.Data.presentations }}{{ $y := .year }}{{ range .items }}{{ $talks = $talks | append (merge . (dict "y" $y)) }}{{ end }}{{ end }}
+      {{- range first 3 $talks }}
+      <li>
+        <div class="t">{{ .title }}</div>
+        <div class="m">{{ .event }} · {{ .y }}</div>
+      </li>
+      {{- end }}
+    </ul>
+    <a class="more" href="{{ (site.GetPage "/presentations").RelPermalink }}">All presentations</a>
+  </div>
+</section>
+{{ end }}

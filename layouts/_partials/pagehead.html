@@ -1,0 +1,7 @@
+<header class="page-head">
+  <div>
+    <p class="label">{{ site.Params.shortName }}</p>
+    <h1>{{ .page.Params.heading | default .page.Title }}</h1>
+  </div>
+  {{ with .aside }}<div>{{ . }}</div>{{ end }}
+</header>

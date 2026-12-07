@@ -1,0 +1,10 @@
+{{- /* All search topics: interests + keywords + every "topics:" line in the data files */ -}}
+{{- $t := slice }}
+{{- range site.Params.interests }}{{ $t = $t | append . }}{{ end }}
+{{- range site.Params.keywords }}{{ $t = $t | append . }}{{ end }}
+{{- range hugo.Data.publications }}{{ range .items }}{{ range .topics }}{{ $t = $t | append . }}{{ end }}{{ end }}{{ end }}
+{{- range hugo.Data.presentations }}{{ range .items }}{{ range .topics }}{{ $t = $t | append . }}{{ end }}{{ end }}{{ end }}
+{{- range hugo.Data.teaching.groups }}{{ range .items }}{{ range .topics }}{{ $t = $t | append . }}{{ end }}{{ end }}{{ end }}
+{{- $seen := dict }}{{ $out := slice }}
+{{- range $t }}{{ $k := lower . }}{{ if not (index $seen $k) }}{{ $seen = merge $seen (dict $k true) }}{{ $out = $out | append . }}{{ end }}{{ end }}
+{{- return $out -}}

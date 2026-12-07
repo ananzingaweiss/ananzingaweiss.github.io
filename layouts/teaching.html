@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ partial "pagehead.html" (dict "page" .) }}
+{{ with hugo.Data.teaching.supervision }}<p class="note-line">{{ . }}</p>{{ end }}
+{{- range hugo.Data.teaching.groups }}
+<section class="section">
+  <h2 class="label">{{ .institution }}<br><span style="text-transform:none;letter-spacing:0;font-weight:400">{{ .program }}</span></h2>
+  <ul class="entries">
+    {{- range .items }}
+    <li class="entry course">
+      <div class="date">{{ .term }}</div>
+      <div>
+        <div class="ctitle">{{ .title }}</div>
+        {{ with .translation }}<div class="ctrans">{{ . }}</div>{{ end }}
+        <div class="ckind">{{ .kind }}{{ with .code }} · {{ . }}{{ end }}</div>
+        {{- if or .note .current }}
+        <div class="meta" style="display:flex;gap:.5rem;margin-top:.45rem">
+          {{ if .current }}<span class="chip now">This term</span>{{ end }}
+          {{ with .note }}<span class="chip award">★ {{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{- $n := 0 }}{{ range hugo.Data.publications }}{{ $n = add $n (len .items) }}{{ end }}
+{{ partial "pagehead.html" (dict "page" . "aside" (printf `<span class="count">%d publications</span>` $n | safeHTML)) }}
+{{- range hugo.Data.publications }}
+<section class="section">
+  <h2 class="label">{{ .group }}</h2>
+  <ol class="pubs">
+    {{- range .items }}{{ partial "pub.html" . }}{{ end }}
+  </ol>
+</section>
+{{- end }}
+{{ end }}

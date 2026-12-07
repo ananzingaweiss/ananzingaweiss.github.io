@@ -1,0 +1,15 @@
+{{- /* Book cover: image if static/images/book-cover.jpg exists, otherwise a typographic placeholder */ -}}
+{{- with site.Params.book }}
+<div class="cover">
+  {{- $remote := hasPrefix .cover "http" }}
+  {{- if or $remote (fileExists (printf "static/%s" .cover)) }}
+  <img src="{{ if $remote }}{{ .cover }}{{ else }}{{ .cover | relURL }}{{ end }}" alt="Cover of {{ .title }}: {{ .subtitle }}" width="600" height="900" loading="lazy" onerror="this.remove()">
+  {{- end }}
+  <div class="cover-ph" aria-hidden="true">
+    <span class="cover-ph-author">{{ site.Params.shortName }}</span>
+    <span class="cover-ph-title">{{ .title }}</span>
+    <span class="cover-ph-sub">{{ .subtitle }}</span>
+    <span class="cover-ph-pub">{{ .publisher }}</span>
+  </div>
+</div>
+{{- end }}

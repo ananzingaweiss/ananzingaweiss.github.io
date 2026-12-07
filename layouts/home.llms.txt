@@ -1,0 +1,39 @@
+# {{ site.Params.name }}
+
+> {{ site.Params.description }}
+
+{{ .RawContent | plainify | strings.TrimSpace }}
+
+- Position: {{ site.Params.role }}, {{ site.Params.affiliationLong }}
+- Research topics: {{ delimit site.Params.interests ", " }}
+- All topics: {{ delimit (partial "topics.html" .) ", " }}
+- Contact: {{ site.Params.email }}
+{{- range site.Params.links }}{{ if not (hasPrefix .url "mailto:") }}
+- {{ .label }}: {{ .url }}{{ end }}{{ end }}
+
+{{- with site.Params.book }}
+## Book
+
+- {{ site.Params.citeName }} ({{ .year }}). {{ .title }}: {{ .subtitle }}. {{ .publisher }}. {{ .license }}. {{ .url }}
+{{ end }}
+## Pages
+{{ range site.Menus.main }}
+- [{{ .Name }}]({{ .URL | absURL }})
+{{- end }}
+
+## Publications
+{{ range hugo.Data.publications }}
+### {{ .group }}
+{{ range .items }}
+- {{ replace .authors "**" "" }} ({{ .year }}). {{ .title }}. {{ replace .outlet "*" "" }}.{{ with .doi }} https://doi.org/{{ . }}{{ else }}{{ with .preprint }} {{ . }}{{ else }}{{ with .url }} {{ . }}{{ end }}{{ end }}{{ end }}
+{{- end }}
+{{ end }}
+## Current research (recent conference papers, partly unpublished)
+{{ range first 2 hugo.Data.presentations }}{{ $y := .year }}{{ range .items }}
+- {{ replace .authors "**" "" }} ({{ $y }}). {{ .title }}. {{ .event }}, {{ .place }}.{{ with .preprint }} Preprint: {{ . }}{{ end }}
+{{- end }}{{ end }}
+
+## Teaching (recent)
+{{ range first 1 hugo.Data.teaching.groups }}{{ $inst := .institution }}{{ range first 3 .items }}
+- {{ .title }} ({{ .kind }}, {{ .term }}, {{ $inst }})
+{{- end }}{{ end }}

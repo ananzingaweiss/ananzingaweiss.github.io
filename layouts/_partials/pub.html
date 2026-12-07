@@ -1,0 +1,18 @@
+<li class="pub">
+  <div class="year">{{ .year }}</div>
+  <div>
+    <p class="ptitle">{{ .title }}</p>
+    <div class="authors">{{ .authors | markdownify }}</div>
+    <div class="outlet">{{ .outlet | markdownify }}</div>
+    {{- if or .doi .url .pdf .preprint .oa .note }}
+    <div class="meta">
+      {{- with .doi }}<a class="chip" href="https://doi.org/{{ . }}">DOI ↗</a>{{ end }}
+      {{- if .oa }}<a class="chip oa" href="{{ with .doi }}https://doi.org/{{ . }}{{ else }}{{ .url }}{{ end }}">Open Access</a>{{ end }}
+      {{- with .pdf }}<a class="chip pdf" href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}">PDF ↓</a>{{ end }}
+      {{- with .preprint }}<a class="chip" href="{{ . }}">Preprint ↗</a>{{ end }}
+      {{- with .url }}<a class="chip" href="{{ . }}">Link ↗</a>{{ end }}
+      {{- with .note }}<span class="chip award">{{ . }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</li>

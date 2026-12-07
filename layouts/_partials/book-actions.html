@@ -1,0 +1,6 @@
+{{- with site.Params.book }}
+<div class="book-actions">
+  {{- if .pdfUrl }}<a class="btn" href="{{ .pdfUrl }}">Read for free (PDF)</a>{{ end }}
+  <a class="{{ if .pdfUrl }}btn-ghost{{ else }}btn{{ end }}" href="{{ .url }}">{{ if .pdfUrl }}Publisher’s page{{ else }}Read open access at {{ .publisher }}{{ end }} ↗</a>
+</div>
+{{- end }}

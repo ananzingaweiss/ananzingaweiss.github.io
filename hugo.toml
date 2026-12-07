@@ -1,0 +1,143 @@
+# ------------------------------------------------------------------
+#  Site settings – this is the main file you edit for your details.
+#  After pushing to GitHub, the site rebuilds automatically.
+# ------------------------------------------------------------------
+
+# Your final address. Replace with your domain, e.g. "https://www.ana-weiss.de/"
+# (the build on GitHub also sets it automatically).
+baseURL = "https://www.DOMAIN.de/"
+locale = "en"
+title = "Dr. Ana-Nzinga Weiß"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section", "rss"]
+
+# Extra plain-text file /llms.txt: a short profile for AI search tools
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ["html", "llms"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  name = "Dr. Ana-Nzinga Weiß"
+  shortName = "Ana-Nzinga Weiß"
+  givenName = "Ana-Nzinga"
+  familyName = "Weiß"
+  role = "Research Associate in Media and Communication"
+  affiliation = "LMU Munich"
+  affiliationLong = "Department of Media and Communication, LMU Munich"
+  # Shown in Google results for the start page (about 150 characters).
+  description = "Dr. Ana-Nzinga Weiß is a communication researcher at LMU Munich studying racism, intersectionality, and knowledge in public debate across hybrid media systems."
+  # Organisations for search engines (structured data)
+  orgName = "Ludwig-Maximilians-Universität München (LMU Munich)"
+  orgUrl = "https://www.lmu.de/en/"
+  alumniOf = ["Freie Universität Berlin", "University of Copenhagen", "Erasmus University Rotterdam", "LMU Munich"]
+  # Your photo: static/images/profile.jpg (square or portrait). Until then, initials are shown.
+  photo = "images/profile.jpg"
+  initials = "AW"
+  # Put your CV PDF at static/files/CV_Ana-Nzinga_Weiss.pdf to enable the download button.
+  cvPdf = "files/CV_Ana-Nzinga_Weiss.pdf"
+  cvUpdated = "December 2026"
+  citeName = "Weiß, A.-N."
+  email = "ana.weiss@ifkw.lmu.de"
+  office = "Department of Media and Communication<br>LMU Munich<br>Oettingenstr. 67, Room A104<br>80538 München, Germany"
+  interests = [
+    "Racism & media",
+    "Intersectionality",
+    "Hybrid media systems",
+    "Epistemic hierarchies",
+    "Public debate & participation",
+    "Diversity in journalism",
+    "Generative AI & discrimination",
+    "Critical discourse analysis",
+  ]
+  # General topics for search engines and AI tools (not shown on the page).
+  # Topics of single papers, talks and courses go into their own "topics:" line
+  # in the data files; they are added here automatically.
+  keywords = [
+    "communication science", "journalism studies", "critical race theory",
+    "Black Lives Matter", "talk shows", "public service broadcasting",
+    "YouTube", "Instagram", "gender media studies", "social inequality",
+    "feminist media studies", "decolonial perspectives", "media trust", "DGPuK",
+  ]
+
+  # The book shown on the start page and on the Book page.
+  # Cover: the file static/images/book-cover.jpg (to replace it, upload a new file with the same name).
+  [params.book]
+    title = "Racism in Public Debate"
+    subtitle = "German Political Talk in TV Shows and Online"
+    publisher = "transcript"
+    series = "Critical Studies in Media and Communication"
+    year = 2026
+    date = "November 2026"
+    pages = 264
+    isbn = "978-3-8376-8338-7"
+    isbnPdf = "978-3-8394-7945-2"
+    license = "Open Access (CC BY-ND)"
+    cover = "images/book-cover.jpg"
+    url = "https://www.transcript-verlag.de/978-3-8376-8338-7/racism-in-public-debate/"
+    # Optional: direct link to the free PDF, once you have it
+    pdfUrl = ""
+    teaser = "In summer 2020, the Black Lives Matter protests sparked a public reckoning with racism in Germany. This book follows the debate across political talk shows on public service broadcasting, YouTube, and Instagram – and asks who gained visibility, authority, and legitimacy."
+
+  # Profile links shown under your name. Delete or add lines as you like.
+  # icon: one of mail, uni, orcid, linkedin, researchgate, scholar, bluesky, github
+  [[params.links]]
+    label = "E-Mail"
+    icon = "mail"
+    url = "mailto:ana.weiss@ifkw.lmu.de"
+  [[params.links]]
+    label = "LMU"
+    icon = "uni"
+    url = "https://www.sw.lmu.de/ifkw/en/department/people-contacts-and-organization/people-at-the-ifkw/contact-page/ana-nzinga-weiss-7fd65b26.html"
+  [[params.links]]
+    label = "ORCID"
+    icon = "orcid"
+    url = "https://orcid.org/0000-0002-8624-537X"
+  [[params.links]]
+    label = "LinkedIn"
+    icon = "linkedin"
+    url = "https://de.linkedin.com/in/ana-nzinga-wei%C3%9F-1866b4221"
+  [[params.links]]
+    label = "ResearchGate"
+    icon = "researchgate"
+    url = "https://www.researchgate.net/profile/Ana-Nzinga-Weiss"
+  # [[params.links]]
+  #   label = "Google Scholar"
+  #   icon = "scholar"
+  #   url = "https://scholar.google.com/citations?user=XXXX"
+
+[menus]
+  [[menus.main]]
+    name = "Book"
+    pageRef = "/book"
+    weight = 5
+  [[menus.main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 10
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 20
+  [[menus.main]]
+    name = "Presentations"
+    pageRef = "/presentations"
+    weight = 30
+  [[menus.main]]
+    name = "Teaching"
+    pageRef = "/teaching"
+    weight = 40
+  [[menus.main]]
+    name = "Media"
+    pageRef = "/media"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60

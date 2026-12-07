@@ -1,0 +1,96 @@
+# Courses, grouped by university (newest first).
+# Fields: term, kind, code (optional), title, translation (optional), note (optional), current (optional)
+#   current: true  -> "This term" badge. Remove it at the end of the semester.
+#   note: "..."     -> star badge, e.g. for a teaching award
+#   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+
+supervision: ""
+
+groups:
+  - institution: "LMU Munich"
+    program: "Department of Media and Communication"
+    items:
+      - term: "Winter 2026/27"
+        kind: "Seminar"
+        title: "Wissenschaftliches Arbeiten"
+        translation: "Academic research and writing"
+        current: true
+      - term: "Winter 2026/27"
+        kind: "Seminar"
+        title: "Berufspraxis Digitale Medien: Feminismus erklären – Wissenschaftskommunikation auf Instagram"
+        translation: "Professional practice in digital media: Explaining feminism – science communication on Instagram"
+        current: true
+        topics: ["science communication", "feminism", "Instagram"]
+      - term: "Summer 2026"
+        kind: "Seminar"
+        title: "„Feminism is for Everybody“ – Kritische Diskursanalyse medialer Repräsentationen von Gender und (Liebes-)Beziehungen in Fiction-Filmen aus intersektional-feministischer Perspektive"
+        translation: "“Feminism is for Everybody” – Critical discourse analysis of media representations of gender and (romantic) relationships in fiction films from an intersectional feminist perspective"
+        note: "Award for excellent teaching"
+        topics: ["feminism", "film analysis", "intersectionality"]
+      - term: "Winter 2025/26"
+        kind: "Seminar"
+        title: "#decolonizeyourmind: Kritische Analyse medialer (Selbst-)Repräsentationen auf Social Media"
+        translation: "#decolonizeyourmind: Critical analysis of media (self-)representations on social media"
+        topics: ["decolonial perspectives", "self-representation", "social media"]
+
+  - institution: "Universität Rostock"
+    program: "Institute for Media Research"
+    items:
+      - term: "Summer 2025"
+        kind: "Research seminar (two parts)"
+        title: "Qualitatives Forschungsprojekt I & II"
+        translation: "Qualitative research project I & II"
+        topics: ["qualitative methods"]
+      - term: "Winter 2024/25"
+        kind: "Seminar"
+        title: "Medienanalyse und Medienästhetik – Rassismuskritische Perspektiven auf Medienforschung"
+        translation: "Media analysis and media aesthetics – Critical race perspectives on media research"
+        topics: ["critical race theory", "media analysis"]
+
+  - institution: "Freie Universität Berlin"
+    program: "Institute for Media and Communication Studies"
+    items:
+      - term: "Winter 2022/23"
+        kind: "Seminar (with Prof. Dr. Margreth Lünenborg)"
+        title: "Marginalisierte Gruppen und ihre Repräsentation im deutschen hybriden Mediensystem"
+        translation: "Marginalized groups and their representation in the German hybrid media system"
+        note: "Award for outstanding teaching"
+        topics: ["marginalization", "media representation", "hybrid media system"]
+
+  - institution: "Guest sessions"
+    program: "In courses at other universities"
+    items:
+      - term: "Winter 2025/26"
+        kind: "Course by Prof. Dr. Hanan Badr, University of Salzburg"
+        title: "Media and Inequalities: Media and Race"
+      - term: "Summer 2025"
+        kind: "Course by Prof. Dr. Radha Hegde, NYU Berlin"
+        title: "Media and Migration"
+      - term: "Winter 2024/25"
+        kind: "Course by Selma Güney, University of Tübingen"
+        title: "Postkoloniale Medientheorien"
+        translation: "Postcolonial media theories"
+      - term: "Summer 2024"
+        kind: "Seminar by Jo-Ju Kao, Freie Universität Berlin"
+        code: "28536"
+        title: "Qualitative Digital Research Methods"
+      - term: "Summer 2024"
+        kind: "Seminar by Hanna Szabó, Freie Universität Berlin"
+        code: "28621"
+        title: "Youth Culture, Social Media and Society"
+      - term: "Winter 2023/24"
+        kind: "Course by Prof. Dr. Radha Hegde, NYU Berlin"
+        title: "Media and Migration"
+      - term: "Summer 2022"
+        kind: "Seminar by Christina Haritos, Freie Universität Berlin"
+        code: "28575"
+        title: "Journalism and Memory in Postcolonial Contexts"
+      - term: "Winter 2021/22"
+        kind: "Seminar by Florian Primig, Freie Universität Berlin"
+        code: "28518"
+        title: "Introduction to Critical Disinformation Studies"
+      - term: "Winter 2021/22"
+        kind: "Seminar by Shari Adlung, Freie Universität Berlin"
+        code: "28513"
+        title: "Wir und die Anderen? Migration in den Medien"
+        translation: "Us and the others? Migration in the media"

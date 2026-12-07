@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $aside := "" }}
+{{- if fileExists (printf "static/%s" site.Params.cvPdf) }}
+{{- $aside = printf `<a class="btn" href="%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download CV (PDF)</a>` (site.Params.cvPdf | relURL) | safeHTML }}
+{{- end }}
+{{ partial "pagehead.html" (dict "page" . "aside" $aside) }}
+{{- range hugo.Data.cv }}
+<section class="section">
+  <h2 class="label">{{ .section }}</h2>
+  <ul class="entries">
+    {{- range .items }}
+    <li class="entry">
+      <div class="date">{{ .date }}</div>
+      <div>
+        {{ with .title }}<div class="title">{{ . | markdownify }}</div>{{ end }}
+        {{ with .detail }}<div class="detail">{{ . | markdownify }}</div>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+<p class="label" style="padding-bottom:3rem">Last updated {{ site.Params.cvUpdated }}</p>
+{{ end }}

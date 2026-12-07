@@ -1,0 +1,112 @@
+# Publications. Newest first within each group.
+# Your own name in **bold**. Journal/book in *italics*.
+# Fields: authors, year, title, outlet, doi, and optionally:
+#   oa: true                         -> green "Open Access" button (article is free at the publisher)
+#   pdf: "files/papers/NAME.pdf"     -> "PDF" button (upload your accepted manuscript to static/files/papers/)
+#   preprint: "https://..."          -> "Preprint" button
+#   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+#   url, note
+# The top three entries of this file appear on the start page.
+
+- group: Monograph
+  items:
+    - authors: "**Weiß, A.-N.**"
+      year: 2026
+      title: "Racism in public debate: German political talk in TV shows and online"
+      outlet: "Bielefeld: transcript (*Critical Studies in Media and Communication*)"
+      url: "https://www.transcript-verlag.de/978-3-8376-8338-7/racism-in-public-debate/"
+      oa: true
+      topics: ["racism", "Black Lives Matter", "talk shows", "YouTube", "Instagram", "hybrid media system"]
+
+- group: Journal Articles
+  items:
+    - authors: "Thielicke-Witt, V., **Weiß, A.-N.**, & Miltzow, H."
+      year: 2026
+      title: "Large language models and neoliberal hegemony: An analysis of AI outputs on diversity"
+      outlet: "*AI & Society, 41*, 10143–10157"
+      doi: "10.1007/s00146-026-03218-z"
+      oa: true
+      topics: ["large language models", "artificial intelligence", "AI and diversity", "neoliberalism", "critical discourse analysis", "ChatGPT"]
+    - authors: "Haritos, C., & **Weiß, A.-N.**"
+      year: 2025
+      title: "Representing the marginalized: A critical interrogation of (self-)representation"
+      outlet: "*Medien & Kommunikationswissenschaft, 73*(3), 334–353"
+      url: "https://www.nomos-elibrary.de/de/10.5771/1615-634X-2025-3/m-k-medien-kommunikationswissenschaft-jahrgang-73-2025-heft-3"
+      oa: true
+      topics: ["self-representation", "journalism", "marginalization"]
+    - authors: "**Weiß, A.-N.**, Lünenborg, M., Bayramoğlu, Y., & Uth, B."
+      year: 2025
+      title: "Diversität, Intersektionalität und Geschlecht im Journalismus: Zur Einführung in das Themenheft [Diversity, intersectionality, and gender in journalism: An introduction to the special issue]"
+      outlet: "*Medien & Kommunikationswissenschaft, 73*(3), 299–314"
+      doi: "10.5771/1615-634X-2025-3-299"
+      oa: true
+      topics: ["diversity in journalism", "intersectionality", "gender"]
+    - authors: "**Weiß, A.-N.**"
+      year: 2025
+      title: "Between normative universality and sharing embodied knowledge – exploring the (re-)definition of legitimate knowledge and knowers using the example of the German public media debate about racism"
+      outlet: "*Frontiers in Sociology, 10*, 1536195"
+      doi: "10.3389/fsoc.2025.1536195"
+      oa: true
+      topics: ["social epistemology", "legitimate knowledge", "racism", "talk shows"]
+    - authors: "**Weiß, A.-N.**, Primig, F., & Szabó, H. D."
+      year: 2025
+      title: "‘Eyo, mixed girl check’: The commodification of embodied performance in the #mixedgirlcheck trend on TikTok"
+      outlet: "*Platforms & Society, 2*, 1–13"
+      doi: "10.1177/29768624251332482"
+      oa: true
+      topics: ["TikTok", "mixed-race identity", "embodied performance"]
+    - authors: "**Weiß, A.-N.**"
+      year: 2025
+      title: "Portrayals of the shero: A critical discourse analysis on the representation of Wonder Woman and Captain Marvel"
+      outlet: "*Journal of Gender Studies, 34*(6), 821–832 (online first 2024)"
+      doi: "10.1080/09589236.2024.2360499"
+      topics: ["superheroines", "gender representation", "film"]
+
+- group: Book Chapters & Encyclopedia Entries
+  items:
+    - authors: "Lünenborg, M., & **Weiß, A.-N.**"
+      year: 2025
+      title: "Diversität im Journalismus [Diversity in journalism]"
+      outlet: "In T. Hanitzsch, W. Loosen, & A. Sehl (Eds.), *Journalismusforschung* (pp. 547–564). Nomos"
+      doi: "10.5771/9783748932291"
+    - authors: "**Weiß, A.-N.**, & Tittel, K."
+      year: 2025
+      title: "Racialization"
+      outlet: "In A. Nai, M. Grömping, & D. Wirz (Eds.), *Elgar Encyclopedia of Political Communication*. Edward Elgar"
+      preprint: "https://doi.org/10.31219/osf.io/nq2ax"
+    - authors: "**Weiß, A.-N.**"
+      year: 2023
+      title: "Marginalisierung [Marginalization]"
+      outlet: "In S. Pfertsch (Ed.), *Vielfalt – Das andere Wörterbuch* (pp. 148–149). Duden"
+
+- group: Edited Issues & Further Publications
+  items:
+    - authors: "Gagrčin, E., Chen, Y., Čejková, L., Hermann-Gsenger, R., Stancea, A., Suhov, I., & **Weiß, A.-N.**"
+      year: 2026
+      title: "Better safe than sorry: A YECREA guide for anyone considering or starting a PhD in media and communication studies"
+      outlet: "Young Scholars Network of the European Communication Research and Education Association (YECREA)"
+      url: "https://nbn-resolving.org/urn:nbn:de:0168-ssoar-112382-8"
+      oa: true
+      topics: ["PhD guide", "early career researchers", "YECREA"]
+    - authors: "Lünenborg, M., **Weiß, A.-N.**, Bayramoğlu, Y., & Uth, B. (Eds.)"
+      year: 2025
+      title: "Diversität, Intersektionalität und Geschlecht im Journalismus [Special issue]"
+      outlet: "*Medien & Kommunikationswissenschaft, 73*(3). Nomos"
+      url: "https://www.nomos-elibrary.de/de/10.5771/1615-634X-2025-3/m-k-medien-kommunikationswissenschaft-jahrgang-73-2025-heft-3"
+      oa: true
+    - authors: "Schemmerling, M., & **Weiß, A.-N.** (Eds.)"
+      year: 2022
+      title: "Medien.Pädagogik und Rassismus.Kritik [Special issue]"
+      outlet: "*merz – medien + erziehung, 66*(5)"
+    - authors: "**Weiß, A.-N.**"
+      year: 2022
+      title: "Journalismus – Rassismus – Diversität [Journalism – racism – diversity]"
+      outlet: "*merz – medien + erziehung, 66*(5), 46–53"
+    - authors: "**Weiß, A.-N.**"
+      year: 2022
+      title: "Diversität im deutschen Mediensystem – Ein Interview mit Iva Krtalic, WDR [Diversity in the German media system – an interview with Iva Krtalic]"
+      outlet: "*merz – medien + erziehung, 66*(5), 52–56"
+    - authors: "Schemmerling, M., & **Weiß, A.-N.**"
+      year: 2022
+      title: "Medien | Pädagogik | Rassismus. Gedanken, Beispiele und Impulse einer kritischen Auseinandersetzung [Editorial]"
+      outlet: "*merz – medien + erziehung, 66*(5), 6–7"
