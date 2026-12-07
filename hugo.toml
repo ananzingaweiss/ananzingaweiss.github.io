@@ -45,7 +45,7 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
   cvUpdated = "December 2026"
   citeName = "Weiß, A.-N."
   email = "ana.weiss@ifkw.lmu.de"
-  office = "Department of Media and Communication<br>LMU Munich<br>Oettingenstr. 67, Room A104<br>80538 München, Germany"
+  office = "Department of Media and Communication<br>LMU Munich<br>Oettingenstr. 67<br>80538 München, Germany"
   interests = [
     "Racism & media",
     "Intersectionality",
